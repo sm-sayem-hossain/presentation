@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transistor Amplifiers</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  #viewer {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #slide {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    object-fit: fill;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+</style>
+</head>
+<body>
+<div id="viewer">
+  <img id="slide" src="" alt="" />
+</div>
+<script>
+  const slides = [
+    'Slides/Slide1.jpg',
+    'Slides/Slide2.jpg',
+    'Slides/Slide3.jpg',
+    'Slides/Slide4.jpg',
+    'Slides/Slide5.jpg',
+    'Slides/Slide6.jpg',
+    'Slides/Slide7.jpg',
+    'Slides/Slide8.jpg',
+    'Slides/Slide9.jpg',
+    'Slides/Slide10.jpg',
+    'Slides/Slide11.jpg',
+    'Slides/Slide12.jpg',
+    'Slides/Slide13.jpg',
+    'Slides/Slide14.jpg',
+    'Slides/Slide15.jpg'
+  ];
+
+  let cur = 0;
+  const img = document.getElementById('slide');
+
+  function show(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    img.src = slides[cur];
+  }
+
+  function next() { show(cur + 1); }
+  function prev() { show(cur - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'   || e.key === 'PageUp')               { e.preventDefault(); prev(); }
+    else if (e.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+    else if (e.key === 'Escape' && document.fullscreenElement) document.exitFullscreen();
+  });
+
+  // touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend',   e => {
+    const d = e.changedTouches[0].screenX - tx;
+    if (d < -50) next(); else if (d > 50) prev();
+  }, { passive: true });
+
+  show(0);
+</script>
+</body>
+</html>
